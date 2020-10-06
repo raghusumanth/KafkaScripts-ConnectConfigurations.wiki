@@ -20,5 +20,9 @@ Get offset of all partitions:
 * `kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic  testtopic`
 * `kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 -topic  testtopic --time -1`
 
+Avro Producer:
+`kafka-avro-console-producer --broker-list localhost:9092 --topic testtopic --property schema.registry.url=http://localhost:8081 --property value.schema='{"type":"record","name":"PersonEvent","namespace":"com.avroschema","fields":[{"name":"id","type":"int"},{"name":"name","type":"string"},{"name":"mobilenumber","type":["null","long"],"default":null},{"name":"age","type":["null","int"],"default":null}]}'`
 
+Avro Consumer:
+`kafka-avro-console-consumer --bootstrap-server localhost:9092 --topic testtopic --property schema.registry.url=http://localhost:8081  --from-beginning` 
 
