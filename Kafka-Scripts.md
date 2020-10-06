@@ -1,3 +1,19 @@
 List topics:
 `kafka-topics --list --zookeeper localhost:2181`
 
+List Specific topic: 
+`kafka-topics --list --zookeeper localhost:2181 --topic newtesttopic`
+
+Create topic:
+`kafka-topics --create --zookeeper localhost:2181 --topic topicname --partitions 3 --replication-factor 1`
+
+Describe topic:
+`kafka-topics --describe --zookeeper localhost:2181 --topic newtesttopic`
+
+
+Console consumer: 
+`kafka-console-consumer --bootstrap-server localhost:9092 --topic testtopic --from-beginning`
+
+
+
+
