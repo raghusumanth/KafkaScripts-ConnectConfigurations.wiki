@@ -10,10 +10,15 @@ Create topic:
 Describe topic:
 `kafka-topics --describe --zookeeper localhost:2181 --topic newtesttopic`
 
-
 Console consumer: 
 `kafka-console-consumer --bootstrap-server localhost:9092 --topic testtopic --from-beginning`
 
+Console Producer:
+`kafka-console-producer --broker-list localhost:9092  --topic testtopic`
+
+Get offset of all partitions:
+* `kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic  testtopic`
+* `kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 -topic  testtopic --time -1`
 
 
 
