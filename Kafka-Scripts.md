@@ -26,3 +26,14 @@ Avro Producer:
 Avro Consumer:
 `kafka-avro-console-consumer --bootstrap-server localhost:9092 --topic testtopic --property schema.registry.url=http://localhost:8081  --from-beginning` 
 
+To check lag of a consumer group:
+`kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group=person-group`
+
+Kafka Configs Change on a particular topic:
+* `kafka-topics --zookeeper localhost:2181 --alter --topic newtesttopic --config retention.ms=1`
+* `kafka-topics --zookeeper localhost:2181 --alter --topic newtesttopic --config cleanup.policy=compact`
+* `kafka-topics --zookeeper localhost:2181 --alter --topic newtesttopic --config cleanup.policy=delete`
+* `kafka-configs --zookeeper localhost:2181 --alter --entity-type topics --entity-name testtopic --add-config retention.ms=10000000`
+* `kafka-configs --zookeeper localhost:2181 --alter --entity-type topics --entity-name testavro --add-config compression.type=uncompressed`
+
+
